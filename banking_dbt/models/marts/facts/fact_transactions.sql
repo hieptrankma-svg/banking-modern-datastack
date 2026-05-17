@@ -31,5 +31,5 @@ SELECT
     t.transaction_time,
     CURRENT_TIMESTAMP AS load_timestamp
 FROM transactions_dedup t
-LEFT JOIN accounts_dedup a
+LEFT JOIN {{ ref('dim_accounts') }} a
     ON t.account_id = a.account_id
